@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const CONTACT_EMAIL = 'contracts@izyglobalservices.com';
 
@@ -30,7 +30,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Check glyph used throughout the hero meta and "who we serve" lists */
+/* Check glyph used throughout the "who we serve" lists */
 function Check({ width = 17 }: { width?: number }) {
   return (
     <svg
@@ -39,7 +39,7 @@ function Check({ width = 17 }: { width?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.2"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -47,51 +47,6 @@ function Check({ width = 17 }: { width?: number }) {
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
-}
-
-/* Counts up once the stat scrolls into view */
-function Counter({ target }: { target: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-      setValue(target);
-      return;
-    }
-
-    const run = () => {
-      let start: number | null = null;
-      const dur = 1500;
-      const frame = (ts: number) => {
-        if (start === null) start = ts;
-        const p = Math.min((ts - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        setValue(Math.round(target * eased));
-        if (p < 1) requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            run();
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [target]);
-
-  return <span ref={ref}>{value}</span>;
 }
 
 /* Copies CAGE / UEI to the clipboard with inline confirmation */
@@ -234,7 +189,7 @@ export default function Home() {
     document.body.removeChild(link);
 
     setStatus({
-      text: `Your email app should now open with the message ready to send to ${CONTACT_EMAIL}. We respond within one business day.`,
+      text: 'Your email app should now open with the message ready to send to our team. We respond within one business day.',
       err: false,
     });
   };
@@ -246,9 +201,6 @@ export default function Home() {
       </a>
       <a className="link" href="#who-we-serve" onClick={closeMenu}>
         Who We Serve
-      </a>
-      <a className="link" href="#performance" onClick={closeMenu}>
-        Performance
       </a>
       <a className="link" href="#vetting" onClick={closeMenu}>
         Vetting
@@ -340,9 +292,6 @@ export default function Home() {
           <a href="#who-we-serve" onClick={closeMenu}>
             Who We Serve
           </a>
-          <a href="#performance" onClick={closeMenu}>
-            Performance
-          </a>
           <a href="#vetting" onClick={closeMenu}>
             Vetting
           </a>
@@ -370,7 +319,7 @@ export default function Home() {
         <section className="hero" id="top">
           <div className="hero-bg" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/hero-ops.jpg" alt="" />
+            <img src="/img/hero-ops.jpg" alt="" width={1500} height={1000} />
           </div>
           <div className="hero-shade" aria-hidden="true" />
           <div className="wrap">
@@ -379,14 +328,15 @@ export default function Home() {
                 Federal Prime · Houston &amp; San Antonio, Texas
               </span>
               <h1>
-                <span className="line">One partner.</span>
-                <span className="line gold">Many missions.</span>
+                <span className="line">We bid on and</span>
+                <span className="line">execute</span>
+                <span className="line gold">government contracts.</span>
               </h1>
               <p className="lede hero-fade">
                 Izy Global Services LLC is a <strong>veteran-led SDVOSB prime</strong> built for
-                programs of consequence — logistics at our core, with the depth to bid and execute
-                across healthcare support, staffing, facilities, and technology. One prime. One
-                accountable team.
+                programs of consequence — with the depth to bid and execute across logistics,
+                healthcare support, staffing, facilities, and technology. One prime. One accountable
+                team.
               </p>
               <div className="hero-ctas hero-fade">
                 <button
@@ -403,20 +353,6 @@ export default function Home() {
                 >
                   Discuss a Requirement
                 </button>
-              </div>
-              <div className="hero-meta hero-fade">
-                <span>
-                  <Check />
-                  Founded 2020
-                </span>
-                <span>
-                  <Check />
-                  President-led, single point of contact
-                </span>
-                <span>
-                  <Check />
-                  Performing today in TX &amp; TN
-                </span>
               </div>
             </div>
 
@@ -454,8 +390,8 @@ export default function Home() {
                   <dd>Active Registration</dd>
                 </div>
                 <div className="row">
-                  <dt>Headquarters</dt>
-                  <dd>Houston, Texas</dd>
+                  <dt>Based In</dt>
+                  <dd>Texas</dd>
                 </div>
               </dl>
               <div className="dossier-foot">
@@ -497,91 +433,53 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ═══ Scale ═══ */}
-        <section className="scale" aria-label="Company scale">
-          <div className="wrap">
-            <span className="eyebrow reveal">The Scale</span>
-            <h2 className="reveal d1" style={{ marginTop: 16 }}>
-              Small business. <span className="gold">Prime-contractor standard.</span>
-            </h2>
-            <p className="sub reveal d2">
-              We pursue and execute government contracts the way the large primes do — disciplined
-              capture, documented compliance, and performance you can verify — with a veteran-led
-              team that still answers its own phone.
-            </p>
-            <div className="stat-grid">
-              <div className="stat reveal">
-                <div className="num">
-                  <Counter target={5} />
-                </div>
-                <div className="lbl">
-                  Capability domains under one accountable prime — logistics first
-                </div>
-              </div>
-              <div className="stat reveal d1">
-                <div className="num">
-                  <Counter target={4} />
-                </div>
-                <div className="lbl">
-                  Government &amp; health-system clients served — VA, DSCA, U.S. Army, University
-                  Health
-                </div>
-              </div>
-              <div className="stat reveal d2">
-                <div className="num">
-                  <Counter target={2} />
-                </div>
-                <div className="lbl">
-                  States in active operation today — Texas &amp; Tennessee, HQ in Houston
-                </div>
-              </div>
-              <div className="stat reveal d3">
-                <div className="num">2020</div>
-                <div className="lbl">
-                  Founded by a service-disabled veteran — performing on contract ever since
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ═══ Capabilities ═══ */}
         <section className="block" id="capabilities">
           <div className="wrap">
             <div className="sec-head reveal">
               <span className="eyebrow">Capabilities</span>
-              <h2>Logistics first. Mission-wide depth.</h2>
+              <h2>Broad capability. One accountable prime.</h2>
               <p>
-                Our home ground is moving critical freight on deadline. Around that core we bid and
-                execute across five domains — so one prime can cover the requirement, not just a
-                slice of it.
+                We bid and execute across five domains — so one prime can cover the full
+                requirement, not just a slice of it. Whatever the mission calls for, we build the
+                team and deliver it.
               </p>
             </div>
 
-            <article className="cap-feature reveal">
-              <div className="photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/logistics-feature.jpg" alt="Izy Global Services logistics operations" />
-              </div>
-              <div className="body">
-                <span className="flag">Primary Niche</span>
+            <div className="cap-grid">
+              <article className="cap glass glass-sheen reveal">
+                <span className="sheen" aria-hidden="true" />
+                <div className="icon" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M2.5 6.5h11v10h-11z" />
+                    <path d="M13.5 10h4l3.5 3.5v3h-7.5" />
+                    <circle cx="6.5" cy="18.5" r="1.8" />
+                    <circle cx="17" cy="18.5" r="1.8" />
+                    <path d="M2.5 16.5h1.8M8.3 16.5h5.2M15.2 16.5h0" />
+                  </svg>
+                </div>
                 <h3>Logistics &amp; Transportation</h3>
                 <p>
                   Scheduled and STAT route operations with chain-of-custody discipline, from single
-                  facilities to multi-site networks — the capability our largest contracts are built
-                  on.
+                  facilities to multi-site networks.
                 </p>
                 <ul>
                   <li>Dedicated &amp; batched route networks</li>
                   <li>STAT and after-hours coverage</li>
-                  <li>Multi-state operations — TX &amp; TN</li>
                   <li>Chain-of-custody documentation</li>
                 </ul>
-              </div>
-            </article>
+              </article>
 
-            <div className="cap-grid">
-              <article className="cap glass glass-sheen reveal">
+              <article className="cap glass glass-sheen reveal d1">
                 <span className="sheen" aria-hidden="true" />
                 <div className="icon" aria-hidden="true">
                   <svg
@@ -660,8 +558,8 @@ export default function Home() {
                 </div>
                 <h3>Facilities &amp; Security</h3>
                 <p>
-                  Facilities support and security services delivered by cleared, supervised personnel
-                  who show up ready.
+                  Facilities support and security services delivered by cleared, supervised
+                  personnel who show up ready.
                 </p>
                 <ul>
                   <li>Facilities operations support</li>
@@ -737,7 +635,7 @@ export default function Home() {
                   </li>
                   <li>
                     <Check />
-                    One accountable point of contact — the President
+                    One accountable point of contact from award through performance
                   </li>
                 </ul>
                 <button
@@ -787,47 +685,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ═══ Past performance ═══ */}
-        <section className="block tight" id="performance" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="sec-head reveal">
-              <span className="eyebrow">Past Performance</span>
-              <h2>On contract now</h2>
-              <p>
-                Real engagements, in production — references available to contracting officers on
-                request.
-              </p>
-            </div>
-            <div className="perf glass reveal">
-              <div className="perf-row">
-                <div className="client">University Health — San Antonio</div>
-                <div className="work">
-                  Pharmacy Courier Services across the San Antonio health system
-                </div>
-                <div className="when">2026 – 2029</div>
-              </div>
-              <div className="perf-row">
-                <div className="client">VA Tennessee Valley Healthcare System</div>
-                <div className="work">RMD Courier Services</div>
-                <div className="when">2025 – 2030</div>
-              </div>
-              <div className="perf-row">
-                <div className="client">Defense Security Cooperation Agency</div>
-                <div className="work">Worldwide Data Platform — Quality Assurance</div>
-                <div className="when">Ongoing</div>
-              </div>
-              <div className="perf-row">
-                <div className="client">U.S. Army</div>
-                <div className="work">Contract support services</div>
-                <div className="when">2023</div>
-              </div>
-            </div>
-            <p className="perf-note reveal">
-              Contract numbers and references provided in our capability statement.
-            </p>
-          </div>
-        </section>
-
         {/* ═══ Vetting ═══ */}
         <section className="block on-navy-sec" id="vetting">
           <div className="wrap">
@@ -836,7 +693,7 @@ export default function Home() {
               <h2>Vetting us should take minutes, not weeks.</h2>
               <p>
                 Everything a contracting officer or capture team needs is public, current, or one
-                email away.
+                form away.
               </p>
             </div>
             <div className="steps">
@@ -854,8 +711,8 @@ export default function Home() {
                 <span className="num">02</span>
                 <h3>Request the capability statement</h3>
                 <p>
-                  One email gets our full capability statement — domains, past performance, and
-                  differentiators in a single document.
+                  One request through our contact form gets our full capability statement — domains,
+                  past performance, and differentiators in a single document.
                 </p>
                 <span className="time">Same business day</span>
               </article>
@@ -891,8 +748,8 @@ export default function Home() {
             <div className="about-grid">
               <div className="about-copy reveal">
                 <p>
-                  Izy Global Services LLC was founded in 2020 by a service-disabled veteran with one
-                  standard carried over from uniform:{' '}
+                  Izy Global Services LLC was founded by a service-disabled veteran with one standard
+                  carried over from uniform:{' '}
                   <strong>the mission gets done, and someone accountable owns it.</strong>
                 </p>
                 <p>
@@ -903,18 +760,9 @@ export default function Home() {
                   Antonio.
                 </p>
                 <p>
-                  We stay deliberately lean at the top. When you call, you reach leadership. When
-                  something needs to change mid-contract, it changes — without a ticket queue.
+                  We stay deliberately lean at the top. When you reach out, you reach leadership.
+                  When something needs to change mid-contract, it changes — without a ticket queue.
                 </p>
-                <div className="sig">
-                  <span className="avatar" aria-hidden="true">
-                    IR
-                  </span>
-                  <div>
-                    <strong>Ismaila Raji</strong>
-                    <span>President, Izy Global Services LLC</span>
-                  </div>
-                </div>
               </div>
               <aside className="facts glass reveal d1" aria-label="Company facts">
                 <h3>At a Glance</h3>
@@ -922,10 +770,6 @@ export default function Home() {
                   <div className="row">
                     <dt>Legal Name</dt>
                     <dd>Izy Global Services LLC</dd>
-                  </div>
-                  <div className="row">
-                    <dt>Founded</dt>
-                    <dd>December 2020</dd>
                   </div>
                   <div className="row">
                     <dt>Designation</dt>
@@ -936,20 +780,8 @@ export default function Home() {
                     <dd className="mono">949Y3 / WLDNTVNK9SC7</dd>
                   </div>
                   <div className="row">
-                    <dt>Headquarters</dt>
-                    <dd>Houston, Texas</dd>
-                  </div>
-                  <div className="row">
-                    <dt>Operations</dt>
-                    <dd>San Antonio, Texas</dd>
-                  </div>
-                  <div className="row">
-                    <dt>Leadership</dt>
-                    <dd>Ismaila Raji, President</dd>
-                  </div>
-                  <div className="row">
-                    <dt>Phone</dt>
-                    <dd>(713) 992-0481</dd>
+                    <dt>Based In</dt>
+                    <dd>Texas</dd>
                   </div>
                 </dl>
               </aside>
@@ -961,7 +793,7 @@ export default function Home() {
         <section className="cta-band">
           <div className="bg" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/cta-band.jpg" alt="" />
+            <img src="/img/cta-band.jpg" alt="" width={1200} height={887} loading="lazy" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="wrap">
@@ -1000,52 +832,13 @@ export default function Home() {
               <h2>Tell us about the requirement</h2>
               <p>Agencies, primes, and teaming partners — one form, straight to leadership.</p>
             </div>
+            <div className="contact-intro reveal">
+              <p>
+                Use the form below to reach our team. We respond within one business day —
+                capability statement requests usually the same day.
+              </p>
+            </div>
             <div className="contact-grid">
-              <div className="contact-info reveal">
-                <div className="info-block">
-                  <div className="label">Headquarters</div>
-                  <div className="value">12411 King Olaf Dr</div>
-                  <div className="sub">Houston, TX 77044</div>
-                </div>
-                <div className="info-block">
-                  <div className="label">San Antonio Operations</div>
-                  <div className="value">500 Navarro St, 2nd Floor</div>
-                  <div className="sub">San Antonio, TX 78205</div>
-                </div>
-                <div className="info-block">
-                  <div className="label">Phone</div>
-                  <div className="value">
-                    <a href="tel:+17139920481">(713) 992-0481</a>
-                  </div>
-                </div>
-                <div className="info-block">
-                  <div className="label">Email</div>
-                  <div className="value">
-                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                  </div>
-                </div>
-                <div className="respond">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3.5 2" />
-                  </svg>
-                  <p>
-                    We respond within one business day — capability statement requests usually the
-                    same day.
-                  </p>
-                </div>
-              </div>
-
               <form className="card glass reveal d1" id="contactForm" noValidate onSubmit={onSubmit}>
                 <div className="form-grid">
                   <div className="field">
@@ -1147,11 +940,11 @@ export default function Home() {
                   </div>
                 </div>
                 <button className="btn btn-navy" type="submit">
-                  Send via Email
+                  Submit Request
                 </button>
                 <p className="form-note">
-                  Opens your email app with the message addressed to us — nothing is stored on this
-                  page.
+                  Submitting opens your email app with your message ready to send — nothing is stored
+                  on this page.
                 </p>
                 <div
                   className={`form-status${status ? ' show' : ''}${status?.err ? ' err' : ''}`}
@@ -1255,9 +1048,6 @@ export default function Home() {
                   <a href="#who-we-serve">Who We Serve</a>
                 </li>
                 <li>
-                  <a href="#performance">Performance</a>
-                </li>
-                <li>
                   <a href="#vetting">Vetting</a>
                 </li>
                 <li>
@@ -1288,7 +1078,7 @@ export default function Home() {
           </div>
           <div className="foot-bottom">
             <span>© <span id="year">{year}</span> Izy Global Services LLC. All rights reserved.</span>
-            <span>Houston, TX · San Antonio, TX · (713) 992-0481</span>
+            <span>Texas-based · Serving clients nationwide</span>
           </div>
         </div>
       </footer>

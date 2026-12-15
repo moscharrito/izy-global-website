@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+
+import { SmsPolicy } from '@/components/SmsPolicy';
 
 const CONTACT_EMAIL = 'contracts@izyglobalservices.com';
 
@@ -301,9 +304,9 @@ export default function Home() {
           <a href="#contact" onClick={closeMenu}>
             Contact
           </a>
-          <a href="#sms-terms" onClick={closeMenu}>
+          <Link href="/sms-terms" onClick={closeMenu}>
             SMS Terms &amp; Privacy
-          </a>
+          </Link>
           <button
             className="btn btn-gold"
             type="button"
@@ -969,52 +972,12 @@ export default function Home() {
                 how we handle mobile opt-in data.
               </p>
             </div>
-            <div className="policy-grid">
-              <article className="policy glass reveal" aria-labelledby="smsTermsHeading">
-                <span className="policy-kicker">Text messaging program</span>
-                <h3 id="smsTermsHeading">Izy Global Services LLC SMS Terms</h3>
-                <ol>
-                  <li>
-                    When you opt-in to Izy Global Services LLC, you agree to receive pharmacy
-                    prescription delivery and pickup notifications text messages related to
-                    notifications about prescription deliveries and pickups, including delivery
-                    windows and pickup reminders.
-                  </li>
-                  <li>
-                    You can cancel the SMS service at any time. Just text &quot;STOP&#8221;. After
-                    you send the SMS message &quot;STOP&quot; to us, we will send you an SMS message
-                    to confirm that you have been unsubscribed. After this, you will no longer
-                    receive SMS messages from us. If you want to join again, just sign up as you did
-                    the first time and we will start sending SMS messages to you again.
-                  </li>
-                  <li>
-                    If you are experiencing issues with the messaging program you can reply with the
-                    keyword &#8220;HELP&#8221; for more assistance, or you can get help directly at{' '}
-                    <a href="mailto:contracts@izyglobalservices.com">
-                      contracts@izyglobalservices.com
-                    </a>
-                    .
-                  </li>
-                  <li>Carriers are not liable for delayed or undelivered messages.</li>
-                  <li>
-                    As always, message and data rates may apply for any messages sent to you from us
-                    and to us from you. You will receive Message frequency may vary. If you have any
-                    questions about your text plan or data plan, it is best to contact your wireless
-                    provider.
-                  </li>
-                </ol>
-              </article>
-
-              <article className="policy privacy reveal d1" aria-labelledby="smsPrivacyHeading">
-                <span className="policy-kicker">Privacy</span>
-                <h3 id="smsPrivacyHeading">Izy Global Services LLC Privacy Policy</h3>
-                <p>
-                  Izy Global Services LLC will not share consumer opt-in data and consent with any
-                  third parties for their own use case; excluding aggregators and providers of the
-                  Text Messaging services.
-                </p>
-              </article>
-            </div>
+            <SmsPolicy revealTerms="reveal" revealPrivacy="reveal d1" />
+            <p className="policy-note reveal">
+              <Link href="/sms-terms">
+                View these terms on their own page &rarr;
+              </Link>
+            </p>
           </div>
         </section>
       </main>
@@ -1057,7 +1020,7 @@ export default function Home() {
                   <a href="#contact">Contact</a>
                 </li>
                 <li>
-                  <a href="#sms-terms">SMS Terms &amp; Privacy</a>
+                  <Link href="/sms-terms">SMS Terms &amp; Privacy</Link>
                 </li>
               </ul>
             </div>

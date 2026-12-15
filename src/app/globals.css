@@ -369,7 +369,7 @@ nav.main a.link:hover{color:#fff;background:rgba(255,255,255,.1)}
 section.block{padding:96px 0}
 section.block.tight{padding:70px 0}
 .sec-head{max-width:760px;margin-bottom:48px}
-.sec-head h2{font-size:clamp(32px,4vw,46px);font-weight:900;margin:17px 0 15px;text-transform:uppercase;letter-spacing:-.01em}
+.sec-head h1,.sec-head h2{font-size:clamp(32px,4vw,46px);font-weight:900;margin:17px 0 15px;text-transform:uppercase;letter-spacing:-.01em}
 .sec-head p{color:var(--muted);font-size:17.5px}
 .sec-head .eyebrow{color:var(--gold)}
 .on-navy-sec{
@@ -379,7 +379,7 @@ section.block.tight{padding:70px 0}
 }
 .on-navy-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 420px at 100% 0%,rgba(217,178,100,.14),transparent 60%),radial-gradient(640px 480px at 0% 100%,rgba(38,84,150,.3),transparent 60%);pointer-events:none}
 .on-navy-sec .wrap{position:relative}
-.on-navy-sec .sec-head h2{color:#fff}
+.on-navy-sec .sec-head h1,.on-navy-sec .sec-head h2{color:#fff}
 .on-navy-sec .sec-head p{color:var(--on-navy-muted)}
 .on-navy-sec .sec-head .eyebrow{color:var(--gold-bright)}
 
@@ -554,6 +554,7 @@ form.card .btn:hover{transform:translateY(-2px)}
 .policy.privacy .policy-kicker{color:var(--gold-bright);border-color:rgba(217,178,100,.5);background:rgba(217,178,100,.16)}
 .policy.privacy>p{color:var(--on-navy-muted)}
 .policy-note{margin-top:18px;font-size:14px;color:var(--faint)}
+.policy-note a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold-bright)}
 
 /* ============================================================
    Footer
